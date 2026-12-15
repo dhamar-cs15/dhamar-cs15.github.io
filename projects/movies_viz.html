@@ -3,7 +3,7 @@
 <html lang="en">
     <head>
         <meta charset="UTF-8">
-        <meta name="Viewport"
+        <meta name="viewport"
             content="width=device-width, initial-scale=1.0">
         <base href="../">
         <title>Movies and the Economy</title>
@@ -13,6 +13,7 @@
 
     </head>
     <body>
+        <a class="skip-link" href="#main-content">Skip to main content</a>
         <!-- <div class="container"> -->
             <nav>
                 <a href="index.html" aria-label="Home"><img src="images/name_logo.png" alt="logo" class="logo"></a>
@@ -24,6 +25,7 @@
                 </ul>
             </nav>
         <!-- </div> -->
+        <main id="main-content">
         <section class="film-scene">
             <div class="film-container">
                 <div id="film-roll">
@@ -106,7 +108,7 @@
                     <h2 class="underline-on-scroll">Visualizing the Website</h2>
                     <p>When creating the website, I wanted to integrate film elements and transitions that were cinematic and contributed to a <span class="highlight-pink">scrollytelling experience.</span></p>
                     <p>Reflecting our visualizations' key feature of being timelines from 1995 to 2024, I designed an evolving website that mimicked <span class="highlight-blue">the journey of movies through time.</span></p>
-                    <div class="two-column-layout">
+                    <div class="two-column-layout website-showcase">
                         <figure>
                             <figcaption class="upper-caption">The website opens up with a vintage film countdown</figcaption>
                             <img src="images/movies/movies_opening.gif" alt="movies opening animation">
@@ -125,11 +127,10 @@
                         <img src="images/movies/arrowweb.png" alt="arrow web">
                         <img src="images/movies/spider-web.png" alt="spider-web">
                 </div>
-                <p>section in progress...</p>
             </section>
         </section>
         <div id="scroll-spacer"></div>
-        
+        </main>
 
         <script> 
             const film = document.getElementById("film-roll");
@@ -265,6 +266,7 @@
             })();
 
         </script>
+        <script src="night-mode.js"></script>
     </body>
 
 </html>

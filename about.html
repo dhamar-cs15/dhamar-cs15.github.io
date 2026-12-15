@@ -2,14 +2,14 @@
 <html lang="en">
     <head>
         <meta charset="UTF-8">
-        <meta name="Viewport"
-            content="width=device-width, initial-scale=1.0">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
         <title>About Me</title>
         <link rel="stylesheet" href="styles.css">
         <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;600&display=swap" rel="stylesheet">
     </head>
 
     <body>
+        <a class="skip-link" href="#main-content">Skip to main content</a>
         <div class="background-gradient">
         <!-- <div class="container"> -->
             <nav>
@@ -28,11 +28,11 @@
             <h1>Hi, nice to meet you!</h1>                  
         </div>
 
-        <div class="about-container">
+        <main id="main-content" class="about-container">
             <div class="library-section">
                 <div class="profile-pic">
                     <img src="images/Dhamar_Carrillo.png" alt="profile pic"/>
-                </div>  
+                </div>
                 <div class="intro-text">
                     <h3>I'm Dhamar.</h3>
                     <p>When I was 7, I'd look up at the stars and worry that someday, they’d get tired, fizz out, and crash to Earth.</p>
@@ -115,7 +115,7 @@
                 </a>
             </div>
             <div class="spacer"></div>
-        </div>
+        </main>
         <div class="footer">
             <p>made with html & css &#10024;</p>
             <br>
@@ -124,5 +124,6 @@
         </div>
 
         <script src="scroll-effects.js"></script>
+        <script src="night-mode.js"></script>
     </body>
 </html>

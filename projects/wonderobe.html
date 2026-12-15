@@ -1,0 +1,329 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <base href="../">
+    <title>Wonderobe | Dhamar Carrillo</title>
+    <meta name="description" content="Wonderobe is a wardrobe app that plans outfits around the weather and your calendar, tracks what you own, and helps you sell what you don't wear.">
+    <link rel="stylesheet" href="styles.css">
+    <style>
+        /* ---------- Wonderobe case study ----------
+           SPACING RULES (every gap on this page is one of these):
+           --space-7  between sections
+           --space-5  between blocks inside a section (text, then visuals)
+           --space-4  between items in a grid, and padding inside cards
+           --space-3  between a heading and its text, and between paragraphs
+           --space-2  between an image and its caption, and between list rows
+           No element sets its own margin. Parents space their children with gap.
+           All visuals sit on one 4-column grid, so every phone is the same size. */
+        .wr {
+            --space-1: 0.25rem; --space-2: 0.5rem; --space-3: 1rem; --space-4: 1.5rem;
+            --space-5: 2.5rem;  --space-6: 4rem;   --space-7: 7rem;
+            --container: 1100px; --measure: 42rem; --pad: clamp(1rem, 5vw, 4rem);
+            --radius: 15px; --radius-pill: 999px;
+            --blue: #3d82c2; --blue-dark: #2c63a0; --blue-light: #c3deff; --blue-pale: #e3eefb;
+            --navy: #282f5d; --yellow: #fcd98b; --pink: #f9cfcf;
+            font-size: 1.25rem; font-weight: 300; line-height: 1.6; color: #080808;
+            overflow-wrap: break-word;
+        }
+        .wr h2, .wr h3, .wr p, .wr figure, .wr ul, .wr dl, .wr dd { margin: 0; padding: 0; }
+        .wr strong { font-weight: 600; }
+        .wr a { color: var(--blue-dark); }
+        .wr mark { background: var(--blue-light); color: inherit; padding: 0 0.3em; }
+        .wr mark.pink { background: var(--pink); }
+
+        /* Layout: one container, sections spaced by gap, blocks spaced by gap */
+        .wr-wrap { width: 100%; max-width: var(--container); margin-inline: auto; padding: var(--space-5) var(--pad) var(--space-7); display: grid; gap: var(--space-7); }
+        .wr-wrap > * { min-width: 0; }
+        .wr-section, .wr-top { display: grid; gap: var(--space-5); }
+        .wr-section > *, .wr-top > * { min-width: 0; }
+        .wr-text { max-width: var(--measure); display: grid; gap: var(--space-3); }
+        .wr-group { display: grid; gap: var(--space-2); }
+        .wr-grid-4 { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: var(--space-4); align-items: start; }
+        .wr-grid-3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--space-4); align-items: stretch; }
+
+        /* Type */
+        .wr h2 { font-size: clamp(1.6rem, 3vw, 2rem); line-height: 1.2; font-weight: 700; color: var(--blue); display: flex; align-items: center; gap: var(--space-3); }
+        /* Wonderobe's sparkle before each section heading */
+        .wr h2::before { content: ""; flex: none; width: 1.5rem; height: 1.5rem; background: var(--yellow); clip-path: polygon(50% 0, 61% 39%, 100% 50%, 61% 61%, 50% 100%, 39% 61%, 0 50%, 39% 39%); }
+        .wr h3 { font-size: 1.25rem; line-height: 1.3; font-weight: 600; color: var(--navy); }
+        .wr-tagline { font-size: clamp(1.4rem, 2.6vw, 1.9rem); line-height: 1.3; font-weight: 400; max-width: 22em; }
+        .wr-small { font-size: 1.05rem; line-height: 1.5; }
+        .wr figcaption, .wr-note { font-style: italic; font-weight: 400; font-size: 0.95rem; line-height: 1.4; color: var(--blue-dark); }
+        .wr figcaption { text-align: center; }
+
+        /* Hero */
+        .wr-hero { background: var(--blue-pale); border-radius: var(--radius); padding: var(--space-5) var(--space-5) 0; display: grid; grid-template-columns: repeat(3, minmax(0, 250px)); justify-content: center; align-items: end; gap: var(--space-5); overflow: hidden; }
+        .wr-hero img { width: 100%; height: auto; display: block; border-radius: 28px 28px 0 0; border: 1px solid #c2cfe2; border-bottom: 0; }
+        .wr-hero img:nth-child(odd) { margin-top: var(--space-5); }
+
+        /* Intro: tags + summary + facts */
+        .wr-intro { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 2fr); gap: var(--space-5); align-items: start; }
+        .wr-intro-main { display: grid; gap: var(--space-4); }
+        .wr-tags { list-style: none; display: grid; gap: var(--space-2); }
+        .wr-tags li { display: flex; align-items: center; gap: var(--space-3); background: var(--blue); color: #fff; font-weight: 700; font-size: 1.15rem; line-height: 1.3; border-radius: var(--radius); padding: var(--space-3) var(--space-4); }
+        .wr-tags svg { width: 26px; height: 26px; flex: none; }
+        .wr-facts { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--space-3) var(--space-5); font-size: 1.05rem; line-height: 1.45; }
+        .wr-facts dt { font-weight: 600; color: var(--navy); }
+
+        /* Then / now rows */
+        .wr-then { list-style: none; display: grid; gap: var(--space-2); }
+        .wr-then li > b { line-height: 1.6; }
+        .wr-then li { display: grid; grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr); gap: var(--space-3); align-items: center; background: #fff; border-radius: var(--radius); padding: var(--space-3) var(--space-4); font-size: 1.05rem; line-height: 1.45; }
+        .wr-then li:first-child { background: transparent; padding-block: 0; }
+        .wr-then li:first-child span, .wr-then li:first-child b { font-weight: 600; }
+        /* Left column: default paragraph text. Right column: the blue highlight. */
+        .wr-then span:first-child { color: inherit; }
+        .wr-then b { font-weight: 400; color: inherit; justify-self: start; background: var(--blue-light); padding: 0 0.3em; -webkit-box-decoration-break: clone; box-decoration-break: clone; display: inline; }
+        .wr-then li:first-child b { font-weight: 700; color: var(--blue-dark); background: transparent; padding: 0; }
+        .wr-then i { font-style: normal; color: var(--blue); font-weight: 600; }
+
+        /* Cards */
+        .wr-card { background: #dbe6f5; border-radius: var(--radius); padding: var(--space-4); display: grid; gap: var(--space-2); align-content: start; font-size: 1.05rem; line-height: 1.5; }
+        .wr-card small { font-size: 0.9rem; font-weight: 600; color: var(--blue-dark); }
+        .wr-promise { background: #fff; border-radius: var(--radius); overflow: hidden; font-size: 1.05rem; line-height: 1.5; }
+        .wr-promise h3 { background: var(--blue); color: #fff; font-weight: 700; padding: var(--space-3) var(--space-4); }
+        .wr-promise p { padding: var(--space-4); }
+
+        /* Phone screens: always one column of the 4-column grid */
+        .wr figure { display: grid; gap: var(--space-2); }
+        .wr-screens { align-items: start; }
+        .wr-phone { width: 100%; height: auto; display: block; border-radius: 24px; border: 1px solid #c2cfe2; background: #fff; }
+        .wr-span-2 { grid-column: span 2; max-width: none; }
+
+        @media (max-width: 900px) {
+            .wr-intro, .wr-grid-3 { grid-template-columns: 1fr; }
+            .wr-grid-4 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+            .wr-span-2 { grid-column: 1 / -1; }
+            .wr-grid-3.wr-screens { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+            .wr-then li { grid-template-columns: 1fr; gap: var(--space-1); }
+            .wr-then i { display: none; }
+        }
+        @media (max-width: 560px) {
+            .wr { font-size: 1.05rem; --space-7: 4.5rem; --space-5: 2rem; }
+            .wr-hero { gap: var(--space-3); padding: var(--space-4) var(--space-3) 0; }
+            .wr-hero img { border-radius: 14px 14px 0 0; }
+            .wr-facts { grid-template-columns: 1fr; }
+            .wr-phone { border-radius: 16px; }
+        }
+        @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+        body.night-mode .wr {
+            color: #f2f2f2;
+            --blue-pale: #121c32;
+            --blue-dark: #c3deff;
+        }
+        body.night-mode .wr h2 { color: #3d82c2; }
+        body.night-mode .wr h3 { color: #f2f2f2; }
+        body.night-mode .wr .wr-card,
+        body.night-mode .wr .wr-promise { background: #243a5a; }
+        body.night-mode .wr .wr-then li:not(:first-child) { background: #121c32; }
+        body.night-mode .wr :is(mark, .wr-then b) { color: #080808; }
+        body.night-mode .wr .wr-then li:first-child b { color: #c3deff; }
+        body.night-mode .wr a,
+        body.night-mode .wr .wr-facts dt,
+        body.night-mode .wr .wr-card small,
+        body.night-mode .wr .wr-note,
+        body.night-mode .wr .wr-then i { color: #c3deff; }
+    </style>
+</head>
+
+<body>
+<a class="skip-link" href="#main-content">Skip to main content</a>
+<div class="background-gradient">
+
+    <nav aria-label="Main">
+        <a href="index.html" aria-label="Home"><img src="images/name_logo.png" class="logo" alt="Dhamar"></a>
+        <ul>
+            <li><a href="index.html">Home</a></li>
+            <li><a href="about.html">About</a></li>
+            <li><a href="index.html#portfolio" aria-current="page">Projects</a></li>
+            <li><a href="art.html">Art</a></li>
+        </ul>
+    </nav>
+
+    <div class="page-header">
+        <h1>Wonderobe</h1>
+    </div>
+
+    <main id="main-content" class="wr">
+    <div class="wr-wrap">
+
+        <div class="wr-top">
+        <p class="wr-tagline">Your closet, your calendar and the forecast, finally in the same place.</p>
+
+        <!-- ================= HERO ================= -->
+        <div class="wr-hero">
+            <img src="images/wonderobe/calendar-today.png" alt="Wonderobe calendar showing December with today's outfit below it">
+            <img src="images/wonderobe/home-v2.png" alt="Wonderobe home screen with today's weather, event and a suggested outfit of a brown jacket and grey trousers">
+            <img src="images/wonderobe/closet-item.png" alt="Wonderobe closet page for a light blue blouse that has been worn 10 times">
+        </div>
+
+        <!-- ================= INTRO ================= -->
+        <div class="wr-intro">
+            <ul class="wr-tags">
+                <li><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 2 L15 20 L3 8 L21 9 L6 20 Z" fill="none" stroke="#fcd98b" stroke-width="1.6" stroke-linejoin="round"/></svg>Product design</li>
+                <li><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 2 L15 20 L3 8 L21 9 L6 20 Z" fill="none" stroke="#fcd98b" stroke-width="1.6" stroke-linejoin="round"/></svg>Mobile UI</li>
+                <li><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 2 L15 20 L3 8 L21 9 L6 20 Z" fill="none" stroke="#fcd98b" stroke-width="1.6" stroke-linejoin="round"/></svg>Figma</li>
+                <li><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 2 L15 20 L3 8 L21 9 L6 20 Z" fill="none" stroke="#fcd98b" stroke-width="1.6" stroke-linejoin="round"/></svg>Prototyping</li>
+                <li><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 2 L15 20 L3 8 L21 9 L6 20 Z" fill="none" stroke="#fcd98b" stroke-width="1.6" stroke-linejoin="round"/></svg>Design iteration</li>
+            </ul>
+            <div class="wr-intro-main">
+                <div class="wr-text">
+                    <p>Wonderobe is a wardrobe app that plans what you wear around the weather and your calendar, keeps track of what you own, and helps you sell what you don't wear.</p>
+                    <p>It grew out of my <a href="projects/w2w.html">Weather 2 Wear</a> case study and a friend's idea. We designed it together in Figma and are now building it as an app.</p>
+                </div>
+                <dl class="wr-facts">
+                    <div><dt>My role</dt><dd>Product design, mobile UI and prototyping</dd></div>
+                    <div><dt>Team</dt><dd>Ha Le</dd><dd>Dhamar Carrillo</dd></div>
+                    <div><dt>Tool</dt><dd>Figma</dd></div>
+                    <div><dt>Status</dt><dd>Prototype designed, app in development</dd></div>
+                </dl>
+            </div>
+        </div>
+
+        </div>
+
+        <!-- ================= WHERE IT STARTED ================= -->
+        <section class="wr-section">
+            <div class="wr-text">
+                <h2>Where it started</h2>
+                <p><a href="projects/w2w.html">Weather 2 Wear</a> asked one question: <mark class="pink">what should I wear for today's weather?</mark> It ended with a defined MVP and a morning flow, ready for high-fidelity design.</p>
+                <p>Wonderobe is that next step, and a bigger one. To keep the MVP small, Weather 2 Wear left out social inspiration and the outfit history log. Combined with my friend's idea, those cut features became the starting list here.</p>
+            </div>
+
+            <ul class="wr-then">
+                <li><span>Left out of the Weather 2 Wear MVP</span><i aria-hidden="true">&rarr;</i><b>In Wonderobe</b></li>
+                <li><span>Outfit history log, tagged with that day's weather</span><i aria-hidden="true">&rarr;</i><b>A calendar diary with the outfit, occasion and forecast for each day</b></li>
+                <li><span>Add friends or follow people for inspiration</span><i aria-hidden="true">&rarr;</i><b>A feed of #OOTD posts and outfit hacks</b></li>
+                <li><span>Optional notifications</span><i aria-hidden="true">&rarr;</i><b>Streaks, price drops and "sell it?" prompts</b></li>
+                <li><span>Supportive avatar character</span><i aria-hidden="true">&rarr;</i><b>A virtual you to preview outfits on, promised in onboarding</b></li>
+            </ul>
+        </section>
+
+        <!-- ================= THREE OPEN QUESTIONS ================= -->
+        <section class="wr-section">
+            <div class="wr-text">
+                <h2>Three questions Weather 2 Wear left open</h2>
+                <p>That case study closed with three things I wanted to test. Wonderobe's design is ready to answer those questions while on a mission to build community and comfort around fashion.</p>
+            </div>
+            <div class="wr-grid-3">
+                <div class="wr-card"><small>Is closet setup quick enough?</small><h3>Photograph, then review</h3><p>Uploading was the biggest upfront effort. Here a photo becomes a card with the name, brand, size and color filled in, and you only fix what's wrong.</p></div>
+                <div class="wr-card"><small>Is 2 to 3 outfits the right number?</small><h3>One outfit, swappable pieces</h3><p>Home shows a single outfit, and each piece has its own refresh.</p></div>
+                <div class="wr-card"><small>Do suggestions fit school and work?</small><h3>Occasions on the calendar</h3><p>Each day can carry an occasion, from a class to a house party, so the outfit is chosen for the plan as well as the forecast.</p></div>
+            </div>
+
+            <div class="wr-group">
+            <div class="wr-grid-3">
+                <div class="wr-promise"><h3>Plan</h3><p>Outfits for the month ahead, shown on a virtual you.</p></div>
+                <div class="wr-promise"><h3>Tailor</h3><p>Suggestions that update with the forecast and the occasion.</p></div>
+                <div class="wr-promise"><h3>Declutter</h3><p>Smart suggestions on what to keep, sell or donate.</p></div>
+            </div>
+            <p class="wr-note">The three promises on Wonderobe's onboarding screens. The rest of this page follows them.</p>
+            </div>
+        </section>
+
+        <!-- ================= TAILOR ================= -->
+        <section class="wr-section">
+            <h2>Tailor: getting dressed in one screen</h2>
+            <div class="wr-grid-4">
+                <div class="wr-text wr-span-2">
+                    <p>The home screen answers the morning question before you ask it. Today's event, location and forecast sit at the top, and the suggested outfit sits right under them, shown as a whole look with each piece beside it.</p>
+                    <p>Don't like the pants? <mark>Each piece has its own refresh</mark>, so you can swap one item without losing the rest.</p>
+                    <p>From there you either add the outfit to your diary or open the Outfit Creator and build one yourself from the pieces in your closet.</p>
+                </div>
+                <figure><img class="wr-phone" src="images/wonderobe/home-v2.png" alt="Home screen greeting Dhamar, with a weather and event card above a suggested outfit of a brown jacket and grey trousers"><figcaption>Home: the reason, then the outfit</figcaption></figure>
+                <figure><img class="wr-phone" src="images/wonderobe/creator-pick.png" alt="Outfit Creator with a jacket, jeans and sneakers chosen from a grid of closet items"><figcaption>Outfit Creator: build your own</figcaption></figure>
+            </div>
+        </section>
+
+        <!-- ================= PLAN ================= -->
+        <section class="wr-section">
+            <div class="wr-text">
+                <h2>Plan: a calendar that remembers what you wore</h2>
+                <p>Every day in the calendar holds three things: the occasion, the forecast and the outfit. Adding an occasion is a single field that completes as you type, so "Hou" becomes House Party in one tap.</p>
+                <p>Future dates can generate an outfit ahead of time. Forecasts only reach about ten days out, so <mark>a date beyond that says so plainly</mark> and still lets you build a custom outfit.</p>
+            </div>
+            <div class="wr-grid-3 wr-screens">
+                <figure><img class="wr-phone" src="images/wonderobe/calendar-today.png" alt="Calendar for December with today's event, forecast and one outfit laid out below"><figcaption>Each day: event, forecast, outfit</figcaption></figure>
+                <figure><img class="wr-phone" src="images/wonderobe/calendar-event.png" alt="Add Events dialog suggesting House Party, Housewarming Party and other occasions as the user types"><figcaption>Occasions complete as you type</figcaption></figure>
+                <figure><img class="wr-phone" src="images/wonderobe/calendar-future.png" alt="Calendar for a date in January with a message that no outfit is generated yet because the weather is unavailable"><figcaption>An honest empty state for far-off dates</figcaption></figure>
+            </div>
+        </section>
+
+        <!-- ================= DECLUTTER ================= -->
+        <section class="wr-section">
+            <h2>Declutter: a closet that knows what you don't wear</h2>
+            <div class="wr-grid-4">
+                <div class="wr-text wr-span-2">
+                    <p>Adding clothes starts with a photo. Wonderobe turns each item into a card with its name, brand, size and color filled in, and you tap anything it got wrong.</p>
+                    <p>Once the closet is in, it starts counting. This blouse has been worn ten times, and its past outfits sit right under it. From any item you can ask Wonderobe to style it or list it for sale.</p>
+                    <p>Items you never reach for become <mark>sell candidates</mark>, and the app asks at the right moment: "Cargo Maxi Skirt has not been worn in 6 months. Sell it?"</p>
+                    <p>Get ready to *finally* deep-clean your closet.</p>
+                </div>
+                <figure><img class="wr-phone" src="images/wonderobe/closet-item.png" alt="Closet page for a light blue button blouse from H&amp;M, worn 10 times, with past outfits below and Style Me and Sell buttons"><figcaption>Every item keeps count</figcaption></figure>
+                <figure><img class="wr-phone" src="images/wonderobe/closet-sell.png" alt="Selling tab listing items currently for sale and suggested sell candidates"><figcaption>What to let go of</figcaption></figure>
+            </div>
+        </section>
+
+        <!-- ================= COMMUNITY ================= -->
+        <section class="wr-section">
+            <div class="wr-text">
+                <h2>Getting dressed with friends</h2>
+                <p>Clothes are social, so Wonderobe has a feed. Friends post their outfit of the day, share outfit hacks and list pieces for sale. Your profile keeps your own posts and a streak for sharing every week.</p>
+                <p>Saved posts can be filtered by what you saved them for: outfit inspiration, hacks, price drops or sales. Selling stays just as light. When a buyer texts you about an item, Wonderobe asks <mark class="pink">"Was the item sold?"</mark> and one tap closes the listing.</p>
+            </div>
+            <div class="wr-grid-4">
+                <figure><img class="wr-phone" src="images/wonderobe/home-feed.png" alt="Feed with a friend's outfit hack, a comment and an outfit of the day photo"><figcaption>The feed</figcaption></figure>
+                <figure><img class="wr-phone" src="images/wonderobe/profile.png" alt="Profile for Dhamar C. with followers, outfits shared, a three week streak and recent activity"><figcaption>Profile and streak</figcaption></figure>
+                <figure><img class="wr-phone" src="images/wonderobe/profile-filter.png" alt="Filter Saved Posts sheet with options for date, outfit inspiration, hacks, price drop watch and sale posts"><figcaption>Saved posts, filtered by purpose</figcaption></figure>
+                <figure><img class="wr-phone" src="images/wonderobe/selling-item.png" alt="Currently Selling page for a blue jacket priced at 99 dollars, with a prompt asking whether the item was sold"><figcaption>Selling, closed in one tap</figcaption></figure>
+            </div>
+        </section>
+
+        <!-- ================= SETTINGS ================= -->
+        <section class="wr-section">
+            <h2>Settings, so far</h2>
+            <div class="wr-grid-4">
+                <div class="wr-text wr-span-2">
+                    <p>Wonderobe is all about customization and fitting everyone's needs. As of now, we've made sure to include light and dsrk visual styles that are avilable for user's preferences.</p>
+                    <p>We also want users to have full control over their Wonderobe, so we give our community options to modify their settings and decide what they want to opt in for.</p>
+                    <p>As Wonderobe expands, the application will implement even more features, such as the option to generate additional alternative text for images and controls over how much content is shown to a user so it never feels overwhelming.</p>
+                </div>
+                <figure><img class="wr-phone" src="images/wonderobe/settings-appearance.png" alt="Appearance settings with Light selected and Dark and System as the other options"><figcaption>Appearance: light, dark or system</figcaption></figure>
+                <figure><img class="wr-phone" src="images/wonderobe/settings-permissions.png" alt="Device Permissions list showing camera, photos, contacts, location, messages and email with their current state"><figcaption>Permissions, each with its state</figcaption></figure>
+            </div>
+        </section>
+
+        <!-- ================= BUILDING IT ================= -->
+        <section class="wr-section">
+            <div class="wr-text">
+                <h2>Building it</h2>
+                <p>We're building in real-time: Wonderobe is moving from Figma into code.</p>
+            </div>
+        </section>
+
+        <!-- ================= WHAT I'D TEST NEXT ================= -->
+        <section class="wr-section">
+            <div class="wr-text">
+                <h2>Next steps</h2>
+            </div>
+            <div class="wr-grid-3">
+                <div class="wr-card"><h3>Will people upload a whole closet?</h3><p>The app is only as good as the closet inside it. We'll be testing how many items people add before they stop, and what they get back in the first session.</p></div>
+                <div class="wr-card"><h3>Are streaks helpful reminders or notifications to swipe away?</h3><p>Streaks reward posting an outfit every week. We'll test whether that makes getting dressed more fun or one more thing to keep up with.</p></div>
+                <div class="wr-card"><h3>Does it work without the photos?</h3><p>Outfits are shown almost entirely as images. I'd test Wonderobe with a screen reader and write a text description for every item and outfit, making sure the features remain reliable.</p></div>
+            </div>
+        </section>
+
+    </div>
+    </main>
+</div>
+
+<footer class="footer">
+    <p>made with html &amp; css ✨</p>
+    <p class="copyright">&copy; 2026 Dhamar Carrillo</p>
+    <p><a href="index.html#portfolio">Back to all projects</a></p>
+ </footer>
+<script src="night-mode.js"></script>
+</body>
+</html>

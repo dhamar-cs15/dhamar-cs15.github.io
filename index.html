@@ -3,14 +3,14 @@
 <html lang="en">
     <head>
         <meta charset="UTF-8">
-        <meta name="Viewport"
-            content="width=device-width, initial-scale=1.0">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
         <title>Dhamar Carrillo</title>
-        <link rel="stylesheet" href="styles.css?v=6">
+        <link rel="stylesheet" href="styles.css?v=7">
         <!-- Font Awesome CDN -->
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
     </head>
     <body>
+        <a class="skip-link" href="#main-content">Skip to main content</a>
         <div id="index-header">
             <!-- <div class="container"> -->
             <div class="unsticky-nav">
@@ -40,10 +40,11 @@
         <hr class="divider">
 
         <!-- portfolio -->
+        <main id="main-content">
          <div id="portfolio">
             <!-- tech projects  -->
             <div class="container">
-                <h1 class="sub-title">Featured Projects</h1>
+                <h2 class="sub-title">Featured Projects</h2>
                 <div class="project-filters" role="group" aria-label="Filter featured projects">
                     <button type="button" data-filter="all" aria-pressed="true">All</button>
                     <button type="button" data-filter="animation" aria-pressed="false">Animation</button>
@@ -83,34 +84,34 @@
                             </a>
                         </div>
                     </article>
-                    <article class="project-card project-card--second-row" data-category="interactive" data-span="8">
+                    <article class="project-card project-card--second-row" data-category="product" data-span="7">
                         <div class="project-card-content">
-                            <a class="project-card-link" href="projects/space_room.html">
+                            <a class="project-card-link" href="projects/wonderobe.html">
                                 <div class="project-card-media">
-                                    <img src="images/space_room/EarthNebulaView.png" alt="Unity scene of Earth and a nebula" loading="lazy">
+                                    <img src="images/wonderobe/wonderobe-title-card.png" alt="Wonderobe calendar, daily outfit recommendations, and closet shown across three app screens" loading="lazy">
                                     <div class="project-card-overlay">
-                                        <p>A customizable 3D environment of different celestial sights and phenomena.</p>
+                                        <p>A wardrobe app that plans outfits around the weather and calendar, tracks your closet, and helps you sell what you don't wear.</p>
                                     </div>
                                 </div>
                                 <div class="project-card-meta">
-                                    <h2 class="project-card-title">Space Room <span class="project-card-badge">Coming Soon</span></h2>
-                                    <p class="project-card-tools">Unity // C# // Interactive 3D</p>
+                                    <h2 class="project-card-title">Wonderobe</h2>
+                                    <p class="project-card-tools">Figma // Product Design</p>
                                 </div>
                             </a>
                         </div>
                     </article>
-                    <article class="project-card project-card--second-row" data-category="animation" data-span="4">
+                    <article class="project-card project-card--second-row" data-category="product" data-span="5">
                         <div class="project-card-content">
-                            <a class="project-card-link" href="projects/ribboned.html">
+                            <a class="project-card-link" href="projects/w2w.html">
                                 <div class="project-card-media">
-                                    <img src="images/ribboned_cover.png" alt="Ribboned, a hand-drawn folklorico dancer and quetzal bird" loading="lazy">
+                                    <img src="images/w2w_cover.png" alt="Weather 2 Wear project cover" loading="lazy">
                                     <div class="project-card-overlay">
-                                        <p>Hand-drawn animation about a folklorico dancer and a quetzal bird entangled in a shared struggle for freedom.</p>
+                                        <p>UX case study for a weather-based clothing recommendation app.</p>
                                     </div>
                                 </div>
                                 <div class="project-card-meta">
-                                    <h2 class="project-card-title">Ribboned</h2>
-                                    <p class="project-card-tools">2D Animation // TVPaint // Premiere Pro</p>
+                                    <h2 class="project-card-title">Weather 2 Wear</h2>
+                                    <p class="project-card-tools">Figma // UX Research</p>
                                 </div>
                             </a>
                         </div>
@@ -147,6 +148,38 @@
                             </a>
                         </div>
                     </article>
+                    <article class="project-card project-card--fourth-row" data-category="interactive" data-span="8">
+                        <div class="project-card-content">
+                            <a class="project-card-link" href="projects/space_room.html">
+                                <div class="project-card-media">
+                                    <img src="images/space_room/EarthNebulaView.png" alt="Unity scene of Earth and a nebula" loading="lazy">
+                                    <div class="project-card-overlay">
+                                        <p>A customizable 3D environment of different celestial sights and phenomena.</p>
+                                    </div>
+                                </div>
+                                <div class="project-card-meta">
+                                    <h2 class="project-card-title">Space Room <span class="project-card-badge">Coming Soon</span></h2>
+                                    <p class="project-card-tools">Unity // C# // Interactive 3D</p>
+                                </div>
+                            </a>
+                        </div>
+                    </article>
+                    <article class="project-card project-card--fourth-row" data-category="animation" data-span="4">
+                        <div class="project-card-content">
+                            <a class="project-card-link" href="projects/ribboned.html">
+                                <div class="project-card-media">
+                                    <img src="images/ribboned_cover.png" alt="Ribboned, a hand-drawn folklorico dancer and quetzal bird" loading="lazy">
+                                    <div class="project-card-overlay">
+                                        <p>Hand-drawn animation about a folklorico dancer and a quetzal bird entangled in a shared struggle for freedom.</p>
+                                    </div>
+                                </div>
+                                <div class="project-card-meta">
+                                    <h2 class="project-card-title">Ribboned</h2>
+                                    <p class="project-card-tools">2D Animation // TVPaint // Premiere Pro</p>
+                                </div>
+                            </a>
+                        </div>
+                    </article>
                     <article class="project-card" data-category="product" data-span="4">
                         <div class="project-card-content">
                             <a class="project-card-link" href="projects/whoop.html">
@@ -159,22 +192,6 @@
                                 <div class="project-card-meta">
                                     <h2 class="project-card-title">WHOOP</h2>
                                     <p class="project-card-tools">Product Management // User Research</p>
-                                </div>
-                            </a>
-                        </div>
-                    </article>
-                    <article class="project-card" data-category="product" data-span="4">
-                        <div class="project-card-content">
-                            <a class="project-card-link" href="projects/w2w.html">
-                                <div class="project-card-media">
-                                    <img src="images/w2w_cover.png" alt="Weather 2 Wear project cover" loading="lazy">
-                                    <div class="project-card-overlay">
-                                        <p>UX case study for a weather-based clothing recommendation app.</p>
-                                    </div>
-                                </div>
-                                <div class="project-card-meta">
-                                    <h2 class="project-card-title">Weather 2 Wear</h2>
-                                    <p class="project-card-tools">Figma // UX Research</p>
                                 </div>
                             </a>
                         </div>
@@ -265,6 +282,7 @@
                 </div>
             </div>
         </div>
+        </main>
 
          <!-- divider  -->
         <!-- <hr class="divider"> -->
@@ -276,5 +294,6 @@
         </div>
 
         <script src="homepage.js"></script>
+        <script src="night-mode.js"></script>
     </body>
 </html>
